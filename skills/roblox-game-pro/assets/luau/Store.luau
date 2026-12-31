@@ -3,7 +3,8 @@
 --
 --	local Store = require(ServerScriptService.Server.Store)
 --	local saves = Store.new({ name = "Hunter_v1", fresh = function() return { v = 1, gold = 0, bag = {} } end })
---	saves:join(player.UserId) -> session or nil         nil: it could not be read. Let the player in with a fresh table, but never save it
+--	saves:join(player.UserId) -> session or nil         nil: it could not be read. Tell the player and let them join again (Kick with a
+--	                                                    kind word), or let them play a round that is never saved. Never save a fresh table over it
 --	session.data                                        the live table; change it freely
 --	saves:save(session) -> boolean                      true only when it is really written down
 --	saves:leave(session)                                the last write, and the lock is opened
@@ -12,7 +13,9 @@
 -- A game that has players already: keep the name of its data store and tell how its key was made, or everybody starts from nothing:
 --	Store.new({ name = "PlayerData", key = function(user) return tostring(user) end, fresh = ... })
 -- A save that is not in the form of this module is taken as the player's table itself. adopt = function(saved) return data end when it needs
--- to be changed first. Then restart all servers after publishing: an old one still writes the old way, without looking at any lock.
+-- to be changed first. There is no way back to the old scripts afterwards: they would show everybody an empty bag. Then restart all servers after publishing: an old one still writes the old way, without looking at any lock.
+--
+-- In Studio another store is used (the name with _Studio behind it), so that a playtest never touches the saves of real players; live = true turns that off.
 --
 -- Why it is made like this (each line was a way to lose or double things):
 --  * UpdateAsync with a lock and a session id: a player who hops servers would otherwise be read by the new one before the old one has written.
@@ -26,7 +29,7 @@ local RunService = game:GetService("RunService")
 local Store = {}
 Store.__index = Store
 export type Session = { user: number, data: any, id: string, writing: boolean, asked: number, wrote: number, kept: boolean, last: boolean, ink: number, inkAt: number }
-type Make = { name: string, fresh: () -> any, lock: number?, gap: number?, burst: number?, shelf: any?, wait: ((number) -> ())?, now: (() -> number)?, job: string?, key: ((number) -> string)?, adopt: ((any) -> any)? }
+type Make = { name: string, fresh: () -> any, lock: number?, gap: number?, burst: number?, shelf: any?, wait: ((number) -> ())?, now: (() -> number)?, job: string?, key: ((number) -> string)?, adopt: ((any) -> any)?, live: boolean?, open: (() -> any)? }
 
 local function mend(p: any, fresh: any): any -- an older save gets whatever was added since
 	for k, v in fresh do if p[k] == nil then p[k] = v end end
@@ -43,25 +46,29 @@ function Store.new(q: Make)
 	self.wait, self.now, self.job = q.wait or task.wait, q.now or os.time, q.job or game.JobId
 	self.going = {} :: { [number]: number } -- who has left and is still being written down
 	self.open = {} :: { [number]: Session }
-	self.real = true
 	self.shelf = q.shelf
-	if not self.shelf then
-		local tries = if RunService:IsStudio() then 1 else 5
-		for i = 1, tries do
-			local ok, got = pcall(function()
-				local d = DataStoreService:GetDataStore(q.name)
-				d:GetAsync("probe")
-				return d
-			end)
-			if ok then self.shelf = got break end
-			if i < tries then self.wait(i) end
-		end
+	self.real = q.shelf ~= nil
+	local name = if RunService:IsStudio() and not q.live then q.name .. "_Studio" else q.name
+	self.get = q.open or function()
+		local d = DataStoreService:GetDataStore(name)
+		d:GetAsync("probe")
+		return d
 	end
-	if not self.shelf then
-		self.real = false -- in Studio without access: kept in memory until the game stops. On a real server: nobody is saved, and join() says so
-		if RunService:IsStudio() then self.shelf = Store.memory() end
+	if not self.shelf and not self:reach(if RunService:IsStudio() then 1 else 5) and RunService:IsStudio() and not q.open then
+		self.shelf = Store.memory() -- Studio without access: kept until the game stops. A real server tries again with everybody who joins
 	end
 	return self
+end
+function Store.reach(self: any, tries: number): boolean
+	for i = 1, tries do
+		local ok, got = pcall(self.get)
+		if ok and got then
+			self.shelf, self.real = got, true
+			return true
+		end
+		if i < tries then self.wait(i) end
+	end
+	return false
 end
 
 -- stands in for a data store: for Studio, and for tests/test_store.luau
@@ -98,7 +105,7 @@ function Store.join(self: any, user: number): Session?
 		if waited > 40 then return nil end
 		waited += self.wait(.2) or .2
 	end
-	if not self.shelf then return nil end
+	if not self.shelf and not self:reach(3) then return nil end
 	local id = HttpService:GenerateGUID(false)
 	for turn = 1, 5 do
 		local busy = false

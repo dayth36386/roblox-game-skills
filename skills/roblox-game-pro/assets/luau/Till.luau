@@ -4,7 +4,7 @@
 --
 --	Till.start({
 --		saves = saves,                                   Store.luau
---		find = function(player) return session end,      nil while the save is still being read, or could not be read
+--		find = function(player) return session end,      nil while the save is still being read (it waits up to 40 seconds) or could not be read
 --		goods = { [123456] = function(player, data) data.potions += 5 end },   product id -> what it gives. Changes data only, does not yield
 --	})
 --

@@ -10,6 +10,9 @@
 --			...the price comes from the server's own table, never from the request
 --		end,
 --	})
+--
+-- open() expects the name of the request first: remote:FireServer("buy", id, n). An old remote of a game that is running already, such as
+-- Buy:FireServer(id, price, n), keeps its own OnServerEvent and asks Gate.may, Gate.key and Gate.whole itself.
 local Players = game:GetService("Players")
 local Gate = {}
 local RATE, FULL = 30, 40 -- so many requests a second, and so many at once

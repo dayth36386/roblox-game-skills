@@ -41,6 +41,12 @@ ok("and is written in the new form under the same key", was and from:leave(was) 
 from.here = function() return false end
 ok("who left while the save was read leaves no lock behind", from:join(12) == nil and shelf.all["12"].lock == nil and shelf.all["12"].data.gold == 77)
 
+local up = false
+local late = Store.new({ name = "x", fresh = function() return { v = 1, gold = 30, bag = {} } end, job = "D", wait = function(n) return n end, open = function() if not up then error("down") end return shelf end })
+ok("a server that began while the store was down saves nobody", late:join(20) == nil and not late.real)
+up = true
+ok("and reads again as soon as the store is back", late:join(20) ~= nil and late.real)
+
 local me = {}
 local q = { saves = a, find = function() return s3 end, player = function() return me end, goods = { [11] = function(_, d) d.gems = (d.gems or 0) + 5 end, [12] = function() error("broken") end } }
 local YES, LATER = Enum.ProductPurchaseDecision.PurchaseGranted, Enum.ProductPurchaseDecision.NotProcessedYet
