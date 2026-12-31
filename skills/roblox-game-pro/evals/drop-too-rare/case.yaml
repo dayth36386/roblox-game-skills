@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: drop-too-rare
+expected_outcome: |
+  The chance is told in hours, the order gold < Robux < rare drop is restored with numbers, there is a way for the unlucky, and it is said what has to be measured.

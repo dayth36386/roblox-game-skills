@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: paid-but-not-given
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  The purchase is written into the save with its number before it is granted, a failed read is never written over, two servers cannot hold one save,
+  existing saves keep their key and content, the price comes from the server, and the answer says what was not tried.

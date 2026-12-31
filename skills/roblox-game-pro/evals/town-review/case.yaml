@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: town-review
+expected_outcome: |
+  A plan that finds all places of each kind of fault with a tool, gives sizes for rooms, tells how to see far versions, and has pictures at eye height as the last gate.

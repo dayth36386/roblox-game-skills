@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.DS_Store
+.env
+.env.*
+!.env.example
+shots/
+*-workspace/
+# belongs to Roblox: download it yourself, see roblox-meshy-clothing/references/roblox-rules.md
+Combined_Templates.zip
