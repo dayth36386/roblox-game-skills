@@ -21,6 +21,12 @@ function Till.receipt(q: any, info: any): Enum.ProductPurchaseDecision
 	local player = (q.player or function(id: number) return Players:GetPlayerByUserId(id) end)(info.PlayerId)
 	local s = player and q.find(player)
 	if not give then warn("a product nobody gives anything for: " .. tostring(info.ProductId)) return LATER end
+	-- purchases that wait are told the moment somebody joins, often before the save has been read; "later" may then mean another day
+	local waited = 0
+	while player and not s and waited < (q.patience or 40) and (typeof(player) ~= "Instance" or player.Parent) do
+		waited += (q.wait or task.wait)(.25) or .25
+		s = q.find(player)
+	end
 	if not s then return LATER end
 	local data = s.data
 	data.receipts = data.receipts or {}

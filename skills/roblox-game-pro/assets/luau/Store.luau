@@ -117,6 +117,10 @@ function Store.join(self: any, user: number): Session?
 		if got and not busy then
 			local s: Session = { user = user, data = mend(got.data, self.fresh()), id = id, writing = false, asked = 0, wrote = 0, kept = true, last = false, ink = self.burst, inkAt = os.clock() }
 			self.open[user] = s
+			if self.here and not self.here(user) then -- left while the save was still being read: open the lock again, or the next server waits for minutes
+				self:leave(s)
+				return nil
+			end
 			return s
 		end
 		if turn < 5 then self.wait(6) end -- still open on the server the player came from
@@ -171,6 +175,7 @@ end
 function Store.sound(self: any, s: Session?): boolean return s ~= nil and self.shelf ~= nil and s.kept end
 
 function Store.bind(self: any)
+	self.here = function(user: number) return game:GetService("Players"):GetPlayerByUserId(user) ~= nil end
 	game:GetService("Players").PlayerRemoving:Connect(function(p) self:leave(self.open[p.UserId]) end)
 	task.spawn(function()
 		while task.wait(120) do for _, s in self.open do task.spawn(self.save, self, s) end end

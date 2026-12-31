@@ -38,6 +38,8 @@ local from = Store.new({ name = "x", fresh = function() return { v = 1, gold = 3
 local was = from:join(12)
 ok("a save from before this module is taken over", was and was.data.gold == 77 and was.data.potions == 3 and was.data.bag ~= nil)
 ok("and is written in the new form under the same key", was and from:leave(was) and shelf.all["12"].data.gold == 77)
+from.here = function() return false end
+ok("who left while the save was read leaves no lock behind", from:join(12) == nil and shelf.all["12"].lock == nil and shelf.all["12"].data.gold == 77)
 
 local me = {}
 local q = { saves = a, find = function() return s3 end, player = function() return me end, goods = { [11] = function(_, d) d.gems = (d.gems or 0) + 5 end, [12] = function() error("broken") end } }
@@ -49,7 +51,9 @@ ok("not kept: Roblox is asked to come again", Till.receipt(q, { ProductId = 11, 
 shelf.fail = false
 ok("and then it is not given a second time", Till.receipt(q, { ProductId = 11, PlayerId = 7, PurchaseId = "p2" }) == YES and shelf.all.User_7.data.gems == 10)
 ok("a broken product is not swallowed", Till.receipt(q, { ProductId = 12, PlayerId = 7, PurchaseId = "p3" }) == LATER and s3.data.receipts.p3 == nil)
-ok("no save, no grant", Till.receipt({ saves = a, find = function() return nil end, player = q.player, goods = q.goods }, { ProductId = 11, PlayerId = 7, PurchaseId = "p4" }) == LATER)
+local looks = 0
+ok("a purchase waits for a save that is still being read", Till.receipt({ saves = a, find = function() looks += 1 return if looks > 3 then s3 else nil end, player = q.player, goods = q.goods, wait = function(n) return n end }, { ProductId = 11, PlayerId = 7, PurchaseId = "p5" }) == YES and s3.data.gems == 15)
+ok("no save, no grant", Till.receipt({ saves = a, wait = function(n) return n end, find = function() return nil end, player = q.player, goods = q.goods }, { ProductId = 11, PlayerId = 7, PurchaseId = "p4" }) == LATER)
 
 ok("numbers: NaN, infinity, text, too many", Gate.whole(0 / 0, 1, 9) == nil and Gate.whole(math.huge, 1, 9) == nil and Gate.whole("3", 1, 9) == nil and Gate.whole(10, 1, 9) == nil and Gate.whole(3.7, 1, 9) == 3)
 ok("a negative number is no number of things", Gate.whole(-5, 1, 99) == nil)
