@@ -46,6 +46,8 @@ function Store.new(q: Make)
 	self.wait, self.now, self.job = q.wait or task.wait, q.now or os.time, q.job or game.JobId
 	self.going = {} :: { [number]: number } -- who has left and is still being written down
 	self.open = {} :: { [number]: Session }
+	self.reading = 0
+	self.latest = {} :: { [number]: string } -- the last session that asked for this save on this server
 	self.shelf = q.shelf
 	self.real = q.shelf ~= nil
 	local name = if RunService:IsStudio() and not q.live then q.name .. "_Studio" else q.name
@@ -99,18 +101,40 @@ local function try(self: any, f: () -> any, times: number): (boolean, any)
 	return false, v
 end
 
+-- somebody took the save but does not play: it stays as it was and is free at once, or the next server waits for minutes
+function Store.free(self: any, user: number, id: string)
+	try(self, function()
+		return self.shelf:UpdateAsync(self.key(user), function(old: any)
+			if type(old) ~= "table" or old.id ~= id or not old.lock then return nil end -- a newer session has it by now
+			old.lock = nil
+			return old, { user }
+		end)
+	end, 16)
+end
 function Store.join(self: any, user: number): Session?
+	self.reading += 1
+	local good, s = pcall(self.read, self, user)
+	self.reading -= 1
+	if not good then warn("save: " .. tostring(s)) end
+	return if good then s else nil
+end
+function Store.read(self: any, user: number): Session?
+	local id = HttpService:GenerateGUID(false)
+	self.latest[user] = id
+	-- he left, or left and came back to this very server: a late write of this session would shut out the newer one, which then saves nothing
+	local function gone(): boolean return self.latest[user] ~= id or self.closing or self.here ~= nil and not self.here(user) end
 	local waited = 0
 	while self.going[user] do -- has only just left this very server, and that is still being written
-		if waited > 40 then return nil end
+		if waited > 40 or gone() then return nil end
 		waited += self.wait(.2) or .2
 	end
 	if not self.shelf and not self:reach(3) then return nil end
-	local id = HttpService:GenerateGUID(false)
 	for turn = 1, 5 do
+		if gone() then return nil end
 		local busy = false
 		local good, got = try(self, function()
 			return self.shelf:UpdateAsync(self.key(user), function(old: any)
+				if gone() then return nil end
 				if old ~= nil and (type(old) ~= "table" or type(old.data) ~= "table" or old.id == nil) then old = { data = self.adopt(old) } end -- from before this module
 				old = old or { data = self.fresh() }
 				busy = old.lock ~= nil and old.lock.job ~= self.job and self.now() - old.lock.t < self.lock
@@ -120,14 +144,14 @@ function Store.join(self: any, user: number): Session?
 				return old, { user }
 			end)
 		end, 4)
+		if gone() then -- also after an error: the write may have arrived although the answer did not
+			self:free(user, id)
+			return nil
+		end
 		if not good then return nil end
 		if got and not busy then
 			local s: Session = { user = user, data = mend(got.data, self.fresh()), id = id, writing = false, asked = 0, wrote = 0, kept = true, last = false, ink = self.burst, inkAt = os.clock() }
 			self.open[user] = s
-			if self.here and not self.here(user) then -- left while the save was still being read: open the lock again, or the next server waits for minutes
-				self:leave(s)
-				return nil
-			end
 			return s
 		end
 		if turn < 5 then self.wait(6) end -- still open on the server the player came from
@@ -188,12 +212,13 @@ function Store.bind(self: any)
 		while task.wait(120) do for _, s in self.open do task.spawn(self.save, self, s) end end
 	end)
 	game:BindToClose(function()
+		self.closing = true -- whose save is still being read gives it back
 		local left = 0
 		for _, s in table.clone(self.open) do
 			left += 1
 			task.spawn(function() self:leave(s) left -= 1 end)
 		end
-		while left > 0 or next(self.going) do task.wait() end
+		while left > 0 or next(self.going) or self.reading > 0 do task.wait() end
 	end)
 end
 

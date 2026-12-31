@@ -41,6 +41,18 @@ ok("and is written in the new form under the same key", was and from:leave(was) 
 from.here = function() return false end
 ok("who left while the save was read leaves no lock behind", from:join(12) == nil and shelf.all["12"].lock == nil and shelf.all["12"].data.gold == 77)
 
+local newer, turned = nil, false
+a.shelf = { UpdateAsync = function(_, k, f, more)
+	if not turned then
+		turned = true
+		newer = a:join(13)
+	end
+	return shelf:UpdateAsync(k, f, more)
+end }
+local older = a:join(13)
+a.shelf = shelf
+ok("who left and came back to the same server while it was read: the newer session keeps the save", older == nil and newer ~= nil and a:save(newer) and shelf.all[a.key(13)].id == newer.id)
+
 local up = false
 local late = Store.new({ name = "x", fresh = function() return { v = 1, gold = 30, bag = {} } end, job = "D", wait = function(n) return n end, open = function() if not up then error("down") end return shelf end })
 ok("a server that began while the store was down saves nobody", late:join(20) == nil and not late.real)
