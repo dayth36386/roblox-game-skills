@@ -34,9 +34,9 @@ Most of the skill files are written in Thai. Agents read them fine and can answe
 
 Every shape below is written in Python and built in plain Blender, with no add-ons and no downloaded models. Codex paints the surface; the skill lays that painting over the sculpt and bakes it down for Roblox.
 
-<p align="center"><img src="docs/sculpt-hero.jpg" alt="Five sculpted models together: a fox lamp post, a moss bear, a leaf sword, a cottage with fox ears and a stone fox" width="100%"></p>
+<p align="center"><img src="docs/sculpt-hero.jpg" alt="Eight sculpted models together: a fox lamp post, a forest dragon, a leaf sword, a moss bear, a cottage with fox ears, a treasure chest, a lion axe and a stone fox" width="100%"></p>
 
-The same five ideas, before and after the skill was trained:
+Five of them, before and after the skill was trained:
 
 <p align="center"><img src="docs/sculpt-before-after.jpg" alt="Before and after: house, bear, sword, lamp and stone fox" width="100%"></p>
 
@@ -100,7 +100,7 @@ It tries the save, purchase, fake-request and speed-hack modules and the map che
 | Writing code into Studio, playtests, map checks, server modules | Tested in Studio on a Mac (31 December 2026) |
 | Maps, houses, effects | Used in a real game project |
 | The village kit | Every door and stair walked in playtests, 30 routes. The models have never been uploaded to Roblox |
-| The five sculpted models | Pass the skill's own checker: 20,000 triangles per part, 1024 pictures. **Not yet placed in Roblox** |
+| The eight sculpted models | All stay under 20,000 triangles per part with 1024 pictures. Six pass the skill's own checker; the dragon (two loose specks) and the chest (wasted picture space on the treasure) each have one warning left. **Not yet placed in Roblox** |
 | Saves and purchases on live servers, many real players, real phones | **Not proven yet.** The modules have only run against simulated storage |
 | Windows | Not tried |
 
