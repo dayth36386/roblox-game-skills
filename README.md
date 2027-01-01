@@ -1,83 +1,120 @@
-# ชุดสกิลทำเกม Roblox
+<p align="center">
+  <img src="docs/hero.jpg" alt="Roblox Game Skills: worlds, models, effects and avatars, built by your coding agent" width="100%">
+</p>
 
-![หมู่บ้านแฟนตาซีที่ต่อจากชิ้นส่วนชุดเดียว ถ่ายตอนเล่นจริงใน Roblox Studio](docs/village-square.jpg)
+<p align="center">
+  <b>English</b> · <a href="README.th.md">ภาษาไทย</a>
+</p>
 
-สกิลสำหรับ Claude Code และ Codex รวมสิ่งที่ได้จากการทำเกม MMO RPG บน Roblox หนึ่งเกมตั้งแต่ไอเดียจนพร้อมเปิด: วิธีทำงาน บทเรียนที่พลาดมาแล้ว เครื่องมือ และโค้ดที่ใช้ซ้ำได้
+Four skills that teach **Claude Code** and **Codex** to make Roblox games end to end. They come out of building one real MMO RPG: the working method, the mistakes already paid for, the tools, and code you can reuse.
 
-| สกิล | ใช้เมื่อ |
-|---|---|
-| [`roblox-game-pro`](skills/roblox-game-pro/SKILL.md) | ทำหรือแก้ทั้งเกม: แผน แมพ บ้าน ระบบ เซฟ ขาย Robux สมดุล หน้าจอ ลดแลค เทส เปิดเกม **เริ่มที่ตัวนี้** |
-| [`roblox-vfx-pro`](skills/roblox-vfx-pro/SKILL.md) | เอฟเฟกต์ท่าสกิลและท่าไม้ตาย |
-| [`roblox-sculpt-pro`](skills/roblox-sculpt-pro/SKILL.md) | ปั้นโมเดล 3D ด้วยโค้ดใน Blender |
-| [`roblox-meshy-clothing`](skills/roblox-meshy-clothing/SKILL.md) | เสื้อผ้า ผม รองเท้าจาก Meshy ให้ใส่กับตัวละครได้ |
+You describe what you want in plain words. The agent builds it in Roblox Studio, plays it, looks at the result and fixes what it sees.
 
-## ตัวอย่างงาน
+<p align="center">
+  <a href="#the-skills">Skills</a> ·
+  <a href="#gallery">Gallery</a> ·
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#what-has-been-tested">What has been tested</a>
+</p>
 
-### หมู่บ้านจากชิ้นส่วนชุดเดียว
+## The skills
 
-บ้าน 11 หลัง เดินเข้าได้ทุกหลัง ต่อจากชิ้นส่วนที่ปั้นด้วยโค้ด 129 แบบ ภาพทั้งหมดถ่ายตอนเล่นจริง โค้ดอยู่ใน [`village-kit`](skills/roblox-game-pro/assets/village-kit/README.md) บทเรียนอยู่ใน [`kit.md`](skills/roblox-game-pro/references/kit.md) ต้นไม้และดอกไม้ในภาพไม่ได้อยู่ใน repo นี้
+| Skill | What it does | Needs |
+|---|---|---|
+| **[`roblox-game-pro`](skills/roblox-game-pro/SKILL.md)**<br>Start here | The whole game: plan, maps, houses, saves, shops, trading, drop rates, UI, mobile, anti-cheat, performance, testing, launch | Roblox Studio |
+| **[`roblox-sculpt-pro`](skills/roblox-sculpt-pro/SKILL.md)** | 3D models sculpted by code: creatures, houses, weapons, statues, props. Painted, baked and checked for Roblox | Blender, Codex for the painting |
+| **[`roblox-vfx-pro`](skills/roblox-vfx-pro/SKILL.md)** | Anime-style skill effects: beams, domains, explosions, impact frames, camera work | Blender, Roblox Studio |
+| **[`roblox-meshy-clothing`](skills/roblox-meshy-clothing/SKILL.md)** | Turns AI-generated clothing, hair and shoes into avatar items that fit | Blender, Roblox Studio |
+
+Most of the skill files are written in Thai. Agents read them fine and can answer in your language: just ask.
+
+## Gallery
+
+### Models sculpted by code
+
+Every shape below is written in Python and built in plain Blender, with no add-ons and no downloaded models. Codex paints the surface; the skill lays that painting over the sculpt and bakes it down for Roblox.
+
+<p align="center"><img src="docs/sculpt-hero.jpg" alt="Five sculpted models together: a fox lamp post, a moss bear, a leaf sword, a cottage with fox ears and a stone fox" width="100%"></p>
+
+The same five ideas, before and after the skill was trained:
+
+<p align="center"><img src="docs/sculpt-before-after.jpg" alt="Before and after: house, bear, sword, lamp and stone fox" width="100%"></p>
+
+### Worlds
+
+A village built from one kit of 129 pieces, captured while playing in Roblox Studio. Eleven buildings, and you can walk into all of them. The code is in [`village-kit`](skills/roblox-game-pro/assets/village-kit/README.md); the trees and flowers are not part of this repo.
 
 | | |
-|---|---|
-| ![มองจากบนเนินฝั่งใต้](docs/village-above.jpg) | ![ลานกลางหมู่บ้านตอนกลางคืน](docs/village-night.jpg) |
-| ![สะพานหินข้ามลำธาร](docs/village-bridge.jpg) | ![ในโรงเตี๊ยม](docs/village-inn.jpg) |
+|:---:|:---:|
+| <img src="docs/village-above.jpg" alt="The village from the south hill"> | <img src="docs/village-night.jpg" alt="The village square at night"> |
+| <img src="docs/village-bridge.jpg" alt="The stone bridge over the stream"> | <img src="docs/village-inn.jpg" alt="Inside the inn"> |
 
-ชิ้นส่วนทั้งชุด:
+<details>
+<summary>All 129 pieces of the kit</summary>
+<br>
+<img src="skills/roblox-game-pro/assets/village-kit/pieces.jpg" alt="The 129 pieces of the village kit" width="100%">
+</details>
 
-![ชิ้นส่วน 129 แบบ](skills/roblox-game-pro/assets/village-kit/pieces.jpg)
+### Skill effects
 
-### เอฟเฟกต์ท่าไม้ตาย (`roblox-vfx-pro`)
+<p align="center"><img src="docs/vfx.jpg" alt="Six ultimates: falling sword, wind sphere, abyss, twin flames, lightning lance, cartoon impact" width="100%"></p>
 
-| ดาบตกจากฟ้า | ลูกลมหมุน |
-|---|---|
-| ![ดาบตกจากฟ้า](skills/roblox-vfx-pro/assets/gallery_sky.jpg) | ![ลูกลมหมุน](skills/roblox-vfx-pro/assets/gallery_gyre.jpg) |
-| **น้ำแข็ง** | **การ์ตูนวาดมือ** |
-| ![น้ำแข็ง](skills/roblox-vfx-pro/assets/gallery_rime.jpg) | ![การ์ตูนวาดมือ](skills/roblox-vfx-pro/assets/gallery_joy.jpg) |
-
-### ปั้นโมเดลด้วยโค้ด (`roblox-sculpt-pro`)
-
-![หัวมังกร ขวาน หีบสมบัติ](skills/roblox-sculpt-pro/assets/gallery.jpg)
-
-## ติดตั้ง
+## Quick start
 
 ```bash
+git clone https://github.com/dayth36386/roblox-game-skills.git
+cd roblox-game-skills
 ./install.sh
 ```
 
-ใส่ให้ทั้ง `~/.claude/skills` และ `~/.codex/skills` (ถ้ามี Codex) สกิลที่มีอยู่แล้วและไม่เหมือนกันจะถูกข้าม ไม่เขียนทับ ใส่เฉพาะเกมเดียวใช้ `./install.sh --to my-game/.claude/skills`
+This installs into `~/.claude/skills`, and into `~/.codex/skills` if you have Codex. A skill you already have that differs is skipped, not overwritten. To install for one game only:
 
-ต้องมี: Roblox Studio (เปิด MCP server ในหน้าต่าง Assistant), Python 3, Blender เฉพาะงานปั้นและ VFX
+```bash
+./install.sh --to my-game/.claude/skills
+```
 
-## ลองว่าใช้ได้
+**You need** Roblox Studio with its MCP server turned on (in the Assistant window), Python 3, and Blender for models and effects.
 
-เปิดแมพเปล่าใน Studio แล้วรัน
+Then just talk to your agent:
+
+> *"I want to make a monster hunting game."*<br>
+> *"The map feels empty."*<br>
+> *"Sculpt me a moss bear, and make it detailed."*<br>
+> *"Someone bought an item and never got it."*<br>
+> *"Is it ready to launch?"*
+
+### Check that it works
+
+Open an empty place in Studio and run:
 
 ```bash
 python3 skills/roblox-game-pro/scripts/selftest.py
 ```
 
-ลองทั้งโมดูลเซฟ การซื้อ กันคำขอปลอม กันวิ่งเร็ว และตัวตรวจแมพ ไม่เปลี่ยนอะไรในแมพและไม่แตะ DataStore จริง
+It tries the save, purchase, fake-request and speed-hack modules and the map checker. It changes nothing in your place and never touches a real DataStore.
 
-จากนั้นพูดกับ Claude ตามปกติ เช่น "อยากทำเกมล่ามอน", "แมพโล่งอะ", "คนซื้อแล้วไม่ได้ของ", "พร้อมเปิดยัง"
+## What has been tested
 
-## ลองอะไรแล้ว อะไรยัง
-
-| เรื่อง | สถานะ |
+| Area | Status |
 |---|---|
-| เขียนโค้ดเข้า Studio, playtest, ตรวจแมพ, โมดูลเซิร์ฟเวอร์ | ลองใน Studio บน Mac แล้ว (31 ธ.ค. 2026) |
-| วิธีทำแมพ บ้าน VFX โมเดล | ใช้จริงในเกมที่ทำ |
-| หมู่บ้านจากชิ้นส่วน (`village-kit`) | เดินผ่านทุกประตูและบันไดใน playtest แล้ว 30 เส้นทาง โมเดลยังไม่เคยอัปโหลดขึ้น Roblox |
-| เซฟและการซื้อบนเซิร์ฟเวอร์จริง ผู้เล่นจริงหลายคน มือถือจริง | **ยังไม่ได้พิสูจน์** โมดูลลองกับที่เก็บข้อมูลจำลองเท่านั้น |
-| Windows | ยังไม่ได้ลอง |
+| Writing code into Studio, playtests, map checks, server modules | Tested in Studio on a Mac (31 December 2026) |
+| Maps, houses, effects | Used in a real game project |
+| The village kit | Every door and stair walked in playtests, 30 routes. The models have never been uploaded to Roblox |
+| The five sculpted models | Pass the skill's own checker: 20,000 triangles per part, 1024 pictures. **Not yet placed in Roblox** |
+| Saves and purchases on live servers, many real players, real phones | **Not proven yet.** The modules have only run against simulated storage |
+| Windows | Not tried |
 
-## ไม่ได้ใส่มา
+## Also in this repo
 
-- `Combined_Templates.zip` แม่แบบเสื้อผ้าเป็นของ Roblox ดาวน์โหลดเองตาม `roblox-meshy-clothing/references/roblox-rules.md`
-- สกิลที่คนอื่นทำ และ `roblox-map-pro` ที่ยังเขียนไม่เสร็จ
+[`roblox-map-pro`](drafts/roblox-map-pro) is a **draft**: only the map-model script so far, no guide yet. `install.sh` leaves it out.
 
-## เพิ่มบทเรียน
+## Not in this repo
 
-เจอกับดักใหม่ เขียนลง `references/` ของสกิลที่ตรงหมวด ก่อน push ทุกครั้งรัน
+Roblox's clothing template belongs to Roblox, so it is not copied here. `roblox-meshy-clothing` tells you [where to get it](skills/roblox-meshy-clothing/references/roblox-rules.md) and where to put it.
+
+## Adding a lesson
+
+Found a new trap? Write it into `references/` of the skill it belongs to. Before every push, run:
 
 ```bash
 python3 skills/roblox-game-pro/scripts/scan_secrets.py .
