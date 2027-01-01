@@ -1,5 +1,7 @@
 # ชุดสกิลทำเกม Roblox
 
+![หมู่บ้านแฟนตาซีที่ต่อจากชิ้นส่วนชุดเดียว ถ่ายตอนเล่นจริงใน Roblox Studio](docs/village-square.jpg)
+
 สกิลสำหรับ Claude Code และ Codex รวมสิ่งที่ได้จากการทำเกม MMO RPG บน Roblox หนึ่งเกมตั้งแต่ไอเดียจนพร้อมเปิด: วิธีทำงาน บทเรียนที่พลาดมาแล้ว เครื่องมือ และโค้ดที่ใช้ซ้ำได้
 
 | สกิล | ใช้เมื่อ |
@@ -8,6 +10,33 @@
 | [`roblox-vfx-pro`](skills/roblox-vfx-pro/SKILL.md) | เอฟเฟกต์ท่าสกิลและท่าไม้ตาย |
 | [`roblox-sculpt-pro`](skills/roblox-sculpt-pro/SKILL.md) | ปั้นโมเดล 3D ด้วยโค้ดใน Blender |
 | [`roblox-meshy-clothing`](skills/roblox-meshy-clothing/SKILL.md) | เสื้อผ้า ผม รองเท้าจาก Meshy ให้ใส่กับตัวละครได้ |
+
+## ตัวอย่างงาน
+
+### หมู่บ้านจากชิ้นส่วนชุดเดียว
+
+บ้าน 11 หลัง เดินเข้าได้ทุกหลัง ต่อจากชิ้นส่วนที่ปั้นด้วยโค้ด 129 แบบ ภาพทั้งหมดถ่ายตอนเล่นจริง โค้ดอยู่ใน [`village-kit`](skills/roblox-game-pro/assets/village-kit/README.md) บทเรียนอยู่ใน [`kit.md`](skills/roblox-game-pro/references/kit.md) ต้นไม้และดอกไม้ในภาพไม่ได้อยู่ใน repo นี้
+
+| | |
+|---|---|
+| ![มองจากบนเนินฝั่งใต้](docs/village-above.jpg) | ![ลานกลางหมู่บ้านตอนกลางคืน](docs/village-night.jpg) |
+| ![สะพานหินข้ามลำธาร](docs/village-bridge.jpg) | ![ในโรงเตี๊ยม](docs/village-inn.jpg) |
+
+ชิ้นส่วนทั้งชุด:
+
+![ชิ้นส่วน 129 แบบ](skills/roblox-game-pro/assets/village-kit/pieces.jpg)
+
+### เอฟเฟกต์ท่าไม้ตาย (`roblox-vfx-pro`)
+
+| ดาบตกจากฟ้า | ลูกลมหมุน |
+|---|---|
+| ![ดาบตกจากฟ้า](skills/roblox-vfx-pro/assets/gallery_sky.jpg) | ![ลูกลมหมุน](skills/roblox-vfx-pro/assets/gallery_gyre.jpg) |
+| **น้ำแข็ง** | **การ์ตูนวาดมือ** |
+| ![น้ำแข็ง](skills/roblox-vfx-pro/assets/gallery_rime.jpg) | ![การ์ตูนวาดมือ](skills/roblox-vfx-pro/assets/gallery_joy.jpg) |
+
+### ปั้นโมเดลด้วยโค้ด (`roblox-sculpt-pro`)
+
+![หัวมังกร ขวาน หีบสมบัติ](skills/roblox-sculpt-pro/assets/gallery.jpg)
 
 ## ติดตั้ง
 
@@ -37,6 +66,7 @@ python3 skills/roblox-game-pro/scripts/selftest.py
 |---|---|
 | เขียนโค้ดเข้า Studio, playtest, ตรวจแมพ, โมดูลเซิร์ฟเวอร์ | ลองใน Studio บน Mac แล้ว (31 ธ.ค. 2026) |
 | วิธีทำแมพ บ้าน VFX โมเดล | ใช้จริงในเกมที่ทำ |
+| หมู่บ้านจากชิ้นส่วน (`village-kit`) | เดินผ่านทุกประตูและบันไดใน playtest แล้ว 30 เส้นทาง โมเดลยังไม่เคยอัปโหลดขึ้น Roblox |
 | เซฟและการซื้อบนเซิร์ฟเวอร์จริง ผู้เล่นจริงหลายคน มือถือจริง | **ยังไม่ได้พิสูจน์** โมดูลลองกับที่เก็บข้อมูลจำลองเท่านั้น |
 | Windows | ยังไม่ได้ลอง |
 

@@ -23,6 +23,7 @@ description: ทำเกม Roblox ทั้งเกมตั้งแต่�
 | ลงมือใน Studio ครั้งแรกของเซสชัน | `references/studio.md` |
 | เมือง แมพ ถนน น้ำ ภูเขา ป่า อากาศ แสง มองไกลแล้วเละ | `references/world.md` |
 | บ้าน ห้อง บันได เฟอร์นิเจอร์ ร้าน | `references/buildings.md` |
+| บ้านหลายหลัง ทั้งหมู่บ้านหรือทั้งเมืองจากชิ้นส่วนชุดเดียว | `references/kit.md` |
 | โมเดล ภาพ ไอคอน จะปั้นเองหรือใช้ AI ปั้น | `references/art.md` |
 | เซฟ ซื้อขาย เทรด ปาร์ตี้ กิลด์ ท่าทาง กันโกง | `references/systems.md` |
 | เรทดรอป เลเวล ราคาทองและ Robux | `references/economy.md` |
@@ -52,6 +53,8 @@ description: ทำเกม Roblox ทั้งเกมตั้งแต่�
 | `scripts/scan_secrets.py` | หารหัสลับและข้อมูลส่วนตัวก่อนขึ้น GitHub |
 | `scripts/studio.py` | สั่ง Studio ตรง ๆ: `list`, `run`, `shot`, `state`, `console` |
 | `scripts/selftest.py` | ลองเครื่องมือและโมดูลข้างล่างใน Studio รันครั้งแรกบนเครื่องใหม่ |
+
+ตัวอย่างหมู่บ้านที่ต่อจากชิ้นส่วน เดินเข้าได้ทุกหลัง อยู่ใน `assets/village-kit/` เริ่มใหม่ด้วย `start.sh`
 
 โมดูลเซิร์ฟเวอร์ใน `assets/luau/` คัดลอกไปวางใน `src/server` ได้เลย หัวไฟล์บอกวิธีใช้และเหตุผล:
 

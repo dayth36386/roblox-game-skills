@@ -1,0 +1,1 @@
+{ "place": "Place1", "scripts": { "src/shared": "ReplicatedStorage/Village", "src/client": "StarterPlayer/StarterPlayerScripts" }, "ready": "return game.Players.LocalPlayer.Character ~= nil and workspace:FindFirstChild('Village') ~= nil" }
